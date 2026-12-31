@@ -15,6 +15,8 @@ Epoch:      1
 
 Source0:	%{name}-%{version}.tar
 
+Patch: 0001-amd-fix-linking-of-AMD-SEV-firmware.patch
+
 BuildRequires:	make
 BuildRequires:	git-core
 BuildRequires:	python3
@@ -570,7 +572,7 @@ end
 %{_firmwarepath}/xe/
 
 %files -n intel-npu-firmware
-%license LICENSES/LICENSE.intel_vpu
+%license LICENSES/LICENSE.intel-vpu
 %dir %{_firmwarepath}/intel/vpu/
 %{_firmwarepath}/intel/vpu/*
 
@@ -594,11 +596,12 @@ end
 
 # WiFi/Bluetooth firmwares
 %files -n atheros-firmware
-%license LICENSES/LICENCE.atheros_firmware
-%license LICENSES/LICENSE.QualcommAtheros_ar3k
-%license LICENSES/LICENSE.QualcommAtheros_ath10k
+%license LICENSES/LICENCE.atheros-firmware
+%license LICENSES/LICENSE.QualcommAtheros-ar3k
+%license LICENSES/LICENSE.QualcommAtheros-ath10k
 %license LICENSES/LICENCE.open-ath9k-htc-firmware
 %license LICENSES/NOTICE.qca
+%license LICENSES/LICENSE.qcom-3
 %{_firmwarepath}/ar3k/
 %{_firmwarepath}/ath6k/
 %{_firmwarepath}/ath9k_htc/
@@ -608,18 +611,18 @@ end
 %{_firmwarepath}/qca/
 
 %files -n brcmfmac-firmware
-%license LICENSES/LICENCE.broadcom_bcm43xx
+%license LICENSES/LICENCE.broadcom-bcm43xx
 %license LICENSES/LICENCE.cypress
 %{_firmwarepath}/brcm/
 %{_firmwarepath}/cypress/
 
 %files -n iwlegacy-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 %{_firmwarepath}/iwlwifi-3945-*.ucode*
 %{_firmwarepath}/iwlwifi-4965-*.ucode*
 
 %files -n iwlwifi-dvm-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 %{_firmwarepath}/iwlwifi-1??-*.ucode*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-1??-*.ucode*
 %{_firmwarepath}/iwlwifi-1000-*.ucode*
@@ -634,7 +637,7 @@ end
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-6000g2?-*.ucode*
 
 %files -n iwlwifi-mvm-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 %{_firmwarepath}/iwlwifi-316?-*.ucode*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-316?-*.ucode*
 %{_firmwarepath}/iwlwifi-726?-*.ucode*
@@ -661,24 +664,16 @@ end
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-so-a0*
 %{_firmwarepath}/iwlwifi-bz-b0*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*
-%exclude %{_firmwarepath}/iwlwifi-bz-b0*9[7-9].ucode*
 %exclude %{_firmwarepath}/iwlwifi-bz-b0*1??.ucode*
-%exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*9[7-9].ucode*
 %exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*1??.ucode*
-%exclude %{_firmwarepath}/iwlwifi-gl-c0*9[7-9].ucode*
 %exclude %{_firmwarepath}/iwlwifi-gl-c0*1??.ucode*
-%exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*9[7-9].ucode*
 %exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*1??.ucode*
 
 %files -n iwlwifi-mld-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
-%{_firmwarepath}/iwlwifi-bz-b0*9[7-9].ucode*
+%license LICENSES/LICENCE.iwlwifi-firmware
 %{_firmwarepath}/iwlwifi-bz-b0*1??.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*9[7-9].ucode*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*1??.ucode*
-%{_firmwarepath}/iwlwifi-gl-c0*9[7-9].ucode*
 %{_firmwarepath}/iwlwifi-gl-c0*1??.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*9[7-9].ucode*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*1??.ucode*
 %{_firmwarepath}/iwlwifi-sc-a0-??-?0-1??.ucode*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-sc-a0-??-?0-1??.ucode*
@@ -687,8 +682,9 @@ end
 %{_firmwarepath}/iwlwifi-sc2-a0-wh-b0-c1??.ucode*
 %{_firmwarepath}/intel/iwlwifi/iwlwifi-sc2-a0-wh-b0-c1??.ucode*
 
+
 %files -n iwlbluetooth-firmware
-%license LICENSES/LICENCE.ibt_firmware
+%license LICENSES/LICENCE.ibt-firmware
 %{_firmwarepath}/intel/ibt*
 
 %files -n libertas-firmware
@@ -700,12 +696,13 @@ end
 
 %files -n mt7xxx-firmware
 %license LICENSES/LICENCE.mediatek
-%license LICENSES/LICENCE.ralink_a_mediatek_company_firmware
+%license LICENSES/LICENCE.ralink-a-mediatek-company-firmware
 %dir %{_firmwarepath}/mediatek
 %{_firmwarepath}/mediatek/mt76*
 %{_firmwarepath}/mediatek/mt791*
 %{_firmwarepath}/mediatek/mt7925/
 %{_firmwarepath}/mediatek/mt7927/
+%{_firmwarepath}/mediatek/mt7928/
 %{_firmwarepath}/mediatek/mt7996/
 %{_firmwarepath}/mediatek/BT*
 %{_firmwarepath}/mediatek/WIFI*
@@ -717,7 +714,7 @@ end
 %{_firmwarepath}/nxp/*
 
 %files -n realtek-firmware
-%license LICENSES/LICENCE.rtlwifi_firmware.txt
+%license LICENSES/LICENCE.rtlwifi-firmware.txt
 %{_firmwarepath}/rtl_bt/
 %{_firmwarepath}/rtlwifi/
 %{_firmwarepath}/rtw88/
@@ -735,7 +732,7 @@ end
 
 # SMART NIC and network switch firmwares
 %files -n liquidio-firmware
-%license LICENSES/LICENCE.cavium_liquidio
+%license LICENSES/LICENCE.cavium-liquidio
 %dir %{_firmwarepath}/liquidio
 %{_firmwarepath}/liquidio/*
 
@@ -755,6 +752,7 @@ end
 
 %files -n qcom-accel-firmware
 %license LICENSES/LICENSE.qcom LICENSES/NOTICE.qcom
+%license LICENSES/LICENSE.qcom-3
 %dir %{_firmwarepath}/qcom
 %dir %{_firmwarepath}/qcom/aic100
 %dir %{_firmwarepath}/qcom/qdu100
@@ -783,6 +781,7 @@ end
 
 %files -n qcom-firmware
 %license LICENSES/LICENSE.qcom LICENSES/LICENSE.qcom_yamato LICENSES/NOTICE.qcom
+%license LICENSES/LICENSE.qcom-3
 %dir %{_firmwarepath}/qcom
 %{_firmwarepath}/a300_p*
 %{_firmwarepath}/qcom/eliza/
@@ -790,6 +789,7 @@ end
 %{_firmwarepath}/qcom/hawi/
 %{_firmwarepath}/qcom/kaanapali/
 %{_firmwarepath}/qcom/maili/
+%{_firmwarepath}/qcom/molokai/
 %{_firmwarepath}/qcom/nord/
 %{_firmwarepath}/qcom/*.fw*
 %{_firmwarepath}/qcom/*.bin*
@@ -824,7 +824,7 @@ end
 %{_firmwarepath}/cirrus/*
 
 %files -n intel-audio-firmware
-%license LICENSES/LICENCE.adsp_sst LICENSES/LICENCE.IntcSST2
+%license LICENSES/LICENCE.adsp-sst LICENSES/LICENCE.IntcSST2
 %dir %{_firmwarepath}/intel/
 %dir %{_firmwarepath}/intel/avs/
 %dir %{_firmwarepath}/intel/catpt/
